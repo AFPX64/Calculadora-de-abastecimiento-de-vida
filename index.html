@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resolución de Ejercicios JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+    h1 {
+      color: #333;
+      font-size: 1.5rem;
+      margin-top: 0;
+      text-align: center;
+    }
+    p {
+      color: #666;
+      line-height: 1.5;
+    }
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 1rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+    .btn-secondary {
+      background-color: #28a745;
+    }
+    .btn-secondary:hover {
+      background-color: #1e7e34;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Ejercicios de Cálculo en JavaScript</h1>
+    <p>Haz clic en los botones para interactuar con los ejercicios a través de ventanas <code>alert</code> y revisar los resultados en la consola de tu navegador (F12).</p>
+
+    <button class="btn" onclick="ejecutarEjercicio1()">Ejecutar Ejercicio 1 (Snacks)</button>
+    <button class="btn btn-secondary" onclick="ejecutarEjercicio2()">Ejecutar Ejercicio 2 (Viaje)</button>
+  </div>
+
+  <script>
+    // ==========================================
+    // EJERCICIO 1: El cálculo de los snacks
+    // ==========================================
+    function ejecutarEjercicio1() {
+      // 1. Almacenar la edad actual en una variable
+      let edadActual = 25;
+
+      // 2. Guardar la edad máxima estimada en otra variable
+      let edadMaxima = 80;
+
+      // 3. Declarar una variable con el nombre del snack favorito
+      let snackFavorito = "papas fritas";
+
+      // 4. Estimar cuántos snacks comerás por día
+      let snacksPorDia = 2;
+
+      // 5. Calcular cuántos snacks quedan por comer en el resto de la vida
+      let aniosRestantes = edadMaxima - edadActual;
+      let diasRestantes = aniosRestantes * 365;
+      let cantidadFinal = diasRestantes * snacksPorDia;
+
+      // 6. Mostrar el resultado en un alert según el formato solicitado
+      alert(`Necesitarás ${cantidadFinal.toLocaleString()} de ${snackFavorito} para que te alcancen hasta los ${edadMaxima} años.`);
+
+      // 7. Agregar variable con el precio por unidad del snack y calcular gasto total
+      let precioPorUnidad = 1.5; // Ejemplo: $1.5 por unidad
+      let gastoTotal = cantidadFinal * precioPorUnidad;
+
+      // Mostrar el gasto total en alert y consola
+      alert(`El gasto total estimado en ${snackFavorito} a lo largo de tu vida será de: $${gastoTotal.toLocaleString()}`);
+      console.log(`--- EJERCICIO 1 ---`);
+      console.log(`Cantidad total de snacks: ${cantidadFinal}`);
+      console.log(`Precio por unidad: $${precioPorUnidad}`);
+      console.log(`Gasto total proyectado: $${gastoTotal}`);
+    }
+
+    // ==========================================
+    // EJERCICIO 2: Presupuesto de viaje
+    // ==========================================
+    function ejecutarEjercicio2() {
+      // 1. Almacenar en una variable la cantidad de días de viaje
+      let diasDeViaje = 10;
+
+      // 2. Estimar el presupuesto máximo para todo el viaje
+      let presupuestoMaximo = 1500; // Ejemplo: $1500
+
+      // 3. Estimar cuántas comidas en total tendrás durante el viaje
+      // Ejemplo: 3 comidas al día (desayuno, almuerzo y cena)
+      let comidasTotales = diasDeViaje * 3;
+
+      // 4. Calcular cuánto podés gastar en cada comida
+      let dineroPorComida = presupuestoMaximo / comidasTotales;
+
+      // Redondear a 2 decimales para mostrarlo como moneda
+      let dineroPorComidaFormateado = dineroPorComida.toFixed(2);
+
+      // 5. Mostrar el resultado en un alert según el formato solicitado
+      alert(`Podés gastar $${dineroPorComidaFormateado} en cada comida para que te alcance la plata durante los ${diasDeViaje} días de viaje.`);
+
+      // Registro en consola
+      console.log(`--- EJERCICIO 2 ---`);
+      console.log(`Días de viaje: ${diasDeViaje}`);
+      console.log(`Presupuesto total: $${presupuestoMaximo}`);
+      console.log(`Comidas totales: ${comidasTotales}`);
+      console.log(`Límite por comida: $${dineroPorComidaFormateado}`);
+    }
+  </script>
+
+</body>
+</html>
